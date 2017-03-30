@@ -37,3 +37,17 @@ Also, add the Socialite facade to the aliases array in your app configuration fi
 ];
 
 ````
+
+### Routes
+ 
+> routes/web.php
+````
+Route::get('auth/azure', ['as' => 'auth/azure', 'uses' => 'Auth\LoginController@redirectToProvider']);
+Route::get('auth/azure/callback', ['as' => 'auth/azure/callback', 'uses' => 'Auth\LoginController@handleProviderCallback']);
+````
+
+### other steps
+
+> LoginController.php
+
+> EventServiceProvider.php
