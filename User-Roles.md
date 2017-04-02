@@ -67,3 +67,29 @@ class User extends Authenticatable implements HasRoleContract
 {
     use Notifiable, HasRole;
 ````
+
+
+### Creating Roles
+
+First we need to create the seeder file using ````php artisan````.
+
+#### Define roles in seeder file
+
+In the seeder file we created above, which should be located at ````database\seeds\UserRolesSeeder.php````, we will define the roles in the ````run```` method.
+
+````php
+         \HttpOz\Roles\Models\Role::create([
+            'name' => 'Super Admin',
+            'slug' => 'super',
+         ]);
+         
+         \HttpOz\Roles\Models\Role::create([
+            'name' => 'Admin',
+            'slug' => 'admin',
+         ]);
+         
+         \HttpOz\Roles\Models\Role::create([
+            'name' => 'Member',
+            'slug' => 'member',
+         ]);
+````
