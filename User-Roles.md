@@ -93,3 +93,17 @@ In the seeder file we created above, which should be located at ````database\see
             'slug' => 'member',
          ]);
 ````
+
+#### Seeding the created Roles
+
+To be able to call the UserRolesSeeder when we run ````php artisan db:seed```` we need to add it to the run method in the ````database\seeds\DatabaseSeeder.php```` file.
+
+````php
+    $this->call(UserRolesSeeder::class);
+````
+
+When we run db:seed in php artisan the roles will be created in the database.
+
+````php
+    php artisan db:seed
+````
